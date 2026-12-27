@@ -59,3 +59,10 @@ export type BreathAudioSettingsBounds = Record<
 export type BreathSettingsResult =
   | { ok: true; value: BreathSettings }
   | { ok: false; error: string };
+
+/** What the settings page remembers on this device between visits. */
+export interface BreathPreferences {
+  settings: BreathSettings;
+  audio: BreathAudioSettings;
+  soundOn: boolean;
+}

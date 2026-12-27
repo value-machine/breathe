@@ -68,6 +68,6 @@ The palette is mapped to the theme tokens in `src/shared/theme/tokens/`. Two adj
 ## Optional: open questions
 
 - Hosting: the design names Firebase; this repo deploys to Cloudflare Workers. Confirm Workers is the target.
-- Settings persistence: the design does not say whether settings or completed sessions are stored (per device, or in Supabase for logged-in users).
+- Settings persistence: decided per device (the settings of the last session started are remembered in the browser). Still open: whether completed sessions are recorded, and whether logged-in users get their settings synced through Supabase.
 - Sound: the design specifies a silent or subtle tone for holds, but not the default for the sound on/off switch or whether sound is allowed before the first user tap (browser audio policy).
 - Future techniques (box breathing and others), a PWA, and a moving wave visualization are listed as future ideas, not in scope.

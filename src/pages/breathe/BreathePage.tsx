@@ -12,6 +12,10 @@ import {
   validateBreathSettings,
 } from "@/features/breathwork/services/breathSessionService";
 import {
+  loadBreathPreferences,
+  saveBreathPreferences,
+} from "@/features/breathwork/services/breathPreferencesStorage";
+import {
   audioSettingsForEffect,
   AUDIO_SETTINGS_BOUNDS,
   DEFAULT_AUDIO_SETTINGS,
@@ -25,11 +29,17 @@ import type {
 } from "@/features/breathwork/types/breathwork.types";
 import { appScrollContentClassName } from "@/shared/theme/appViewLayout";
 
-/** Breathwork timer: settings first, then a session, then back to settings. */
+/**
+ * Breathwork timer: settings first, then a session, then back to settings.
+ * The settings of the last session started on this device are restored on the next visit.
+ */
 export const BreathePage = () => {
-  const [settings, setSettings] = useState<BreathSettings>(DEFAULT_BREATH_SETTINGS);
-  const [audio, setAudio] = useState<BreathAudioSettings>(DEFAULT_AUDIO_SETTINGS);
-  const [soundOn, setSoundOn] = useState(true);
+  const [saved] = useState(loadBreathPreferences);
+  const [settings, setSettings] = useState<BreathSettings>(
+    saved?.settings ?? DEFAULT_BREATH_SETTINGS
+  );
+  const [audio, setAudio] = useState<BreathAudioSettings>(saved?.audio ?? DEFAULT_AUDIO_SETTINGS);
+  const [soundOn, setSoundOn] = useState(saved?.soundOn ?? true);
   const [sessionPhases, setSessionPhases] = useState<BreathPhase[] | null>(null);
   const breathAudio = useBreathAudio();
 
@@ -49,8 +59,9 @@ export const BreathePage = () => {
   const handlePlay = useCallback(() => {
     if (!validation.ok || error) return;
     breathAudio.prepare(soundOn);
+    saveBreathPreferences({ settings: validation.value, audio, soundOn });
     setSessionPhases(buildBreathPhases(validation.value));
-  }, [validation, error, soundOn, breathAudio]);
+  }, [validation, error, soundOn, audio, breathAudio]);
 
   const handleExit = useCallback(() => {
     breathAudio.stop();

@@ -1,6 +1,7 @@
 import { Pause, Play, Square } from "lucide-react";
 import { Button } from "@/components/common/Button";
 import { Progress } from "@/components/common/Progress";
+import { useDocumentTitle } from "@/shared/hooks/useDocumentTitle";
 import { cn } from "@/shared/utils/cn";
 import type { BreathPhase, BreathPhaseKind } from "../../types/breathwork.types";
 import type { BreathSessionStatus } from "../../hooks/useBreathSession";
@@ -40,6 +41,7 @@ export const BreathTimerView = ({
   const isPaused = status === "paused";
   const roundPercent = Math.round(roundProgress * 100);
   const label = isPaused ? "Paused" : current ? PHASE_LABEL[current.kind] : "Done";
+  useDocumentTitle(current ? `${label} · ${phaseRemainingSeconds} – Breathe` : null);
 
   return (
     <section
